@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>권이도 장군님의 한글 수군 대모험! ⛵</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind Configuration for Custom Kids Colors & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kids: ['Gaegu', 'Noto Sans KR', 'sans-serif'],
+            handwriting: ['Nanum Pen Script', 'cursive'],
+          },
+          colors: {
+            vibrant: {
+              sky: '#F0F9FF',
+              slate: '#1E293B',
+              blueBorder: '#0284C7',
+              blueDark: '#0369A1',
+              red: '#EF4444',
+              redDark: '#B91C1C',
+              amber: '#FEF3C7',
+              amberText: '#D97706',
+              cyan: '#0891B2',
+              cyanBg: '#ECFEFF',
+              green: '#22C55E',
+              greenDark: '#15803D',
+              rose: '#F43F5E',
+              roseDark: '#9F1239',
+              navyFooter: '#0C4A6E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-vibrant-sky text-vibrant-slate font-kids select-none min-h-screen flex flex-col justify-between">
+
+  <!-- Top Navigation & Sound Controls -->
+  <header class="bg-white border-b-4 border-vibrant-blueBorder text-vibrant-slate p-4 shadow-sm flex justify-between items-center z-40 relative">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 bg-vibrant-red rounded-full border-4 border-vibrant-redDark flex items-center justify-center shadow">
+        <span class="text-white font-black text-lg">I-DO</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-black text-vibrant-blueDark tracking-tight drop-shadow-sm">권이도 장군님의 한글 대탐험 ⛵</h1>
+    </div>
+    
+    <div class="flex items-center gap-2">
+      <!-- Voice / Sound Toggle -->
+      <button onclick="toggleSound()" class="bubble-btn bg-vibrant-sky hover:bg-sky-100 text-vibrant-blueDark border-2 border-vibrant-blueBorder p-2 rounded-full shadow-md flex items-center justify-center focus:outline-none">
+        <svg id="sound-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <!-- Default Sound On Icon -->
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      
+      <!-- General Identity Tag -->
+      <div class="bg-vibrant-amber text-vibrant-amberText px-4 py-1.5 rounded-full border-2 border-vibrant-amberText text-sm md:text-base font-black shadow-sm animate-pulse-gentle">
+        🎖️ 5세 권이도 대장군님
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GAME CONTAINER -->
+  <main class="flex-grow flex items-center justify-center p-4 md:p-8 max-w-7xl mx-auto w-full relative z-10">
+
+    <!-- 1. START SCREEN -->
+    <section id="start-screen" class="w-full max-w-4xl bg-white rounded-[40px] border-8 border-vibrant-blueBorder p-6 md:p-10 shadow-2xl text-center flex flex-col md:flex-row items-center justify-around gap-8 relative overflow-hidden">
+      <!-- Soft cloud designs inside card background -->
+      <div class="absolute -top-12 -left-12 w-32 h-32 bg-blue-100 rounded-full opacity-40 blur-xl"></div>
+      <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-blue-100 rounded-full opacity-40 blur-xl"></div>
+
+      <!-- Character Column -->
+      <div class="flex flex-col items-center gap-4 relative z-10 w-full md:w-1/2">
+        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-vibrant-blueBorder overflow-hidden shadow-2xl bg-vibrant-sky animate-float">
+          <img 
+            src="src/assets/images/kwon_yido_general_1782397484501.jpg" 
+            alt="권이도 장군님" 
+            class="w-full h-full object-cover yido-avatar-img"
+            referrerpolicy="no-referrer"
+          >
+        </div>
+        <!-- Speech Bubble -->
+        <div class="bg-[#ECFEFF] border-4 border-vibrant-cyan text-[#0E7490] font-black px-6 py-3 rounded-2xl relative shadow-md text-lg">
+          <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-8 border-b-[#ECFEFF]"></div>
+          "안녕! 권이도 장군님! 준비됐나요?"
+        </div>
+      </div>
+
+      <!-- Text / Buttons Column -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-6 w-full md:w-1/2 relative z-10">
+        <span class="bg-vibrant-blueDark text-white font-bold text-xs md:text-sm px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+          5세 맞춤형 역사 에듀게임
+        </span>
+        <h2 class="text-3xl md:text-5xl font-black text-vibrant-slate leading-tight drop-shadow-sm">
+          권이도 장군님과<br>
+          <span class="text-vibrant-blueBorder">한글 수군</span> 대모험!
+        </h2>
+        <p class="text-base md:text-lg text-[#64748B] font-bold">
+          용맹한 거북선과 판옥선을 알아보고,<br>
+          쓱쓱 한글을 써서 왜군 세키부네를 물리쳐봐요!<br>
+          자극적이지 않고 착하고 즐거운 이야기 놀이입니다.
+        </p>
+        
+        <button onclick="showScreen('encyclopedia-screen')" class="bubble-btn bg-vibrant-green hover:bg-[#16a34a] text-white text-2xl font-black py-5 px-12 rounded-3xl border-b-8 border-vibrant-greenDark shadow-xl mt-4 flex items-center gap-3">
+          <i data-lucide="play-circle" class="w-8 h-8"></i>
+          모험 시작하기!
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ENCYCLOPEDIA SCREEN (STAGE 1) -->
+    <section id="encyclopedia-screen" class="w-full max-w-5xl bg-white rounded-[40px] border-8 border-vibrant-blueBorder p-6 md:p-10 shadow-2xl hidden relative flex flex-col justify-between min-h-[550px]">
+      
+      <!-- Top Stage info -->
+      <div class="flex justify-between items-center border-b-4 border-vibrant-sky pb-4 mb-6">
+        <span class="text-vibrant-blueDark font-extrabold text-xl md:text-2xl flex items-center gap-2">
+          <i data-lucide="book-open" class="w-7 h-7 text-vibrant-blueBorder animate-pulse"></i>
+          첫 번째 스테이지: 바다 백과사전 📖
+        </span>
+        <button onclick="readAloudCurrentCard()" class="bubble-btn bg-vibrant-amber hover:bg-amber-100 text-vibrant-amberText font-black px-4 py-1.5 rounded-full border-2 border-vibrant-amberText text-xs md:text-sm flex items-center gap-2">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          장군님 귀로 듣기 🔊
+        </button>
+      </div>
+
+      <!-- Card Display Body -->
+      <div class="flex-grow flex flex-col md:flex-row items-center gap-8 my-4">
+        <!-- Card Image -->
+        <div class="w-full md:w-1/2 flex justify-center">
+          <div class="w-full max-w-md aspect-[4/3] rounded-2xl overflow-hidden border-8 border-vibrant-sky shadow-xl bg-vibrant-sky flex items-center justify-center">
+            <img 
+              id="ency-card-img" 
+              src="src/assets/images/cute_turtle_ship_1782397504724.jpg" 
+              alt="카드 이미지" 
+              class="w-full h-full object-cover transition-opacity duration-300"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </div>
+
+        <!-- Card Description -->
+        <div class="w-full md:w-1/2 flex flex-col gap-4 text-center md:text-left">
+          <h3 id="ency-card-title" class="text-3xl md:text-4xl font-black text-vibrant-blueDark leading-tight">거북선 (Turtle Ship)</h3>
+          <p id="ency-card-tagline" class="text-lg md:text-xl font-bold text-vibrant-amberText bg-vibrant-amber px-3 py-1.5 rounded-lg inline-block border border-vibrant-amberText">
+            용의 머리에서 멋진 불빛을 뿜는 천하제일의 거북이 배!
+          </p>
+          <div class="bg-vibrant-sky rounded-2xl p-4 md:p-6 border-2 border-vibrant-blueBorder">
+            <p id="ency-card-desc" class="text-base md:text-lg text-vibrant-slate font-semibold leading-relaxed">
+              거북선은 등껍질이 단단하고 앞면에 멋진 용머리가 있는 아주 용감한 배예요! 등껍질에 뾰족한 가시가 솟아 있어서 적들이 함부로 올라타지 못했답니다. 입에서는 무시무시한 연기와 화포를 발사하여 우리나라를 튼튼하게 지켰어요!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Footer Navigation -->
+      <div class="border-t-4 border-vibrant-sky pt-6 mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Progress Dots -->
+        <div id="ency-progress-dots" class="flex gap-2">
+          <!-- Dynamically populated dot elements -->
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-3 w-full sm:w-auto justify-end">
+          <button onclick="prevEncyclopedia()" class="bubble-btn bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-2xl border-b-4 border-slate-400 shadow flex items-center gap-2">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            이전으로
+          </button>
+          <button onclick="nextEncyclopedia()" class="bubble-btn bg-vibrant-green hover:bg-[#16a34a] text-white font-black py-3.5 px-8 rounded-2xl border-b-8 border-vibrant-greenDark shadow-md flex items-center gap-2">
+            다음 이야기
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HANGUL WRITING SCREEN (STAGE 2) -->
+    <section id="writing-screen" class="w-full max-w-5xl bg-white rounded-[40px] border-8 border-vibrant-blueBorder p-6 md:p-10 shadow-2xl hidden relative flex flex-col justify-between min-h-[580px]">
+      
+      <!-- Top Info and Star progress indicator -->
+      <div class="flex flex-col sm:flex-row justify-between items-center border-b-4 border-vibrant-sky pb-4 mb-4 gap-3">
+        <span class="text-vibrant-blueDark font-extrabold text-xl md:text-2xl flex items-center gap-2 text-center sm:text-left">
+          <i data-lucide="pencil" class="w-7 h-7 text-vibrant-blueBorder animate-pulse"></i>
+          두 번째 스테이지: 영웅의 한글 쓰기 연습 ✏️
+        </span>
+        <div id="writing-word-progress" class="flex items-center gap-1 bg-vibrant-amber px-4 py-1.5 rounded-full border-2 border-vibrant-amberText">
+          <!-- Filled dynamically with stars -->
+        </div>
+      </div>
+
+      <!-- Content Core: Word prompt and Canvas -->
+      <div class="flex-grow flex flex-col lg:flex-row items-center gap-8 my-2">
+        
+        <!-- Left Side: Word Card Guide -->
+        <div class="w-full lg:w-1/3 text-center lg:text-left flex flex-col gap-3">
+          <span class="text-sm font-extrabold text-vibrant-cyan tracking-wide uppercase bg-vibrant-cyanBg px-3 py-1 rounded-full border border-vibrant-cyan self-center lg:self-start">
+            이 단어를 써보세요!
+          </span>
+          <h3 id="writing-word-display" class="text-5xl md:text-6xl font-black text-vibrant-blueDark tracking-widest my-2 drop-shadow-sm">거북선</h3>
+          <p id="writing-word-desc" class="text-base md:text-lg text-vibrant-slate font-semibold leading-relaxed bg-vibrant-sky p-4 rounded-xl border border-vibrant-blueBorder">
+            튼튼한 거북선 글자를 손가락이나 마우스로 써봐요!
+          </p>
+          <div class="bg-vibrant-amber border-2 border-dashed border-vibrant-amberText p-3 rounded-xl flex items-center justify-center gap-1">
+            <span class="text-sm font-bold text-vibrant-amberText">낱글자 자모 힌트:</span>
+            <span id="writing-word-hint" class="font-mono text-base font-black tracking-wider text-[#78350f]">ㄱ ㅓ ㅂ ㅜ ㄱ ㅅ ㅓ ㄴ</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Interaction Tracing Canvas -->
+        <div class="w-full lg:w-2/3 flex flex-col gap-3 relative">
+          
+          <!-- Drawing Area Frame -->
+          <div class="relative rounded-[32px] overflow-hidden border-8 border-vibrant-blueBorder bg-vibrant-sky shadow-inner min-h-[300px]">
+            
+            <!-- Tracing background letter layout -->
+            <div id="canvas-letters-background" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+              <!-- Beautiful hollow oversized tracing outlines for children -->
+              <span class="text-[120px] sm:text-[140px] md:text-[170px] lg:text-[190px] font-black tracing-hollow select-none">
+                <!-- Word mirror handled by script -->
+              </span>
+            </div>
+            
+            <!-- Active Canvas Layer -->
+            <canvas id="drawing-canvas" class="absolute inset-0 w-full h-full z-10 block"></canvas>
+            
+            <!-- Success Stamp Indicator -->
+            <div id="stamping-animation" class="absolute inset-0 flex items-center justify-center bg-vibrant-green bg-opacity-95 z-20 hidden transition-all duration-300">
+              <div class="text-center text-white scale-110 p-6 rounded-2xl flex flex-col items-center gap-3">
+                <span class="text-7xl animate-spin">💮</span>
+                <span class="text-4xl font-black text-vibrant-amber drop-shadow">참 잘했어요!</span>
+                <span class="text-lg font-bold">권이도 장군님 칭찬 도장 쾅!</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Drawing Controls -->
+          <div class="flex justify-between items-center gap-3">
+            <div class="text-slate-500 text-xs md:text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-vibrant-cyan"></i>
+              무지개 별빛 붓으로 한글을 예쁘게 채워보세요!
+            </div>
+            <div class="flex gap-2">
+              <button onclick="clearCanvas()" class="bubble-btn bg-vibrant-rose hover:bg-rose-600 text-white font-black py-2.5 px-5 rounded-2xl border-b-8 border-vibrant-roseDark shadow-lg flex items-center gap-1.5">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                다시 쓰기
+              </button>
+              <button onclick="checkWritingSuccess()" class="bubble-btn bg-vibrant-green hover:bg-[#16a34a] text-white font-black py-2.5 px-6 rounded-2xl border-b-8 border-vibrant-greenDark shadow-xl flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                다 썼어요! 쾅!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NAVAL BATTLE CANNON GAME SCREEN (STAGE 3) -->
+    <section id="battle-screen" class="w-full max-w-5xl bg-white rounded-[40px] border-8 border-vibrant-blueBorder p-4 md:p-6 shadow-2xl hidden relative flex flex-col justify-between min-h-[580px]">
+      
+      <!-- Top info bar -->
+      <div class="flex flex-col sm:flex-row justify-between items-center border-b-4 border-vibrant-sky pb-3 mb-3 gap-2">
+        <span class="text-vibrant-blueDark font-extrabold text-xl md:text-2xl flex items-center gap-2 text-center sm:text-left">
+          <i data-lucide="swords" class="w-7 h-7 text-vibrant-blueBorder animate-pulse"></i>
+          마지막 스테이지: 별빛 화포 대작전 🌟
+        </span>
+        <div id="battle-counter" class="bg-vibrant-sky text-vibrant-blueDark font-black px-4 py-1 rounded-full border-2 border-vibrant-blueBorder shadow-sm text-sm md:text-base">
+          우리가 물리친 왜군 배: 0 / 10대
+        </div>
+      </div>
+
+      <!-- Core Battle Arena Canvas and Grid -->
+      <div class="relative w-full flex-grow bg-sky-950 rounded-2xl overflow-hidden border-4 border-vibrant-blueBorder min-h-[400px]" id="battle-arena">
+        
+        <!-- Animated Sea Water lines -->
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <!-- Semicircle Crane-wing boundary guide line (Hagikjin) -->
+        <div class="absolute top-1/2 -left-16 -translate-y-1/2 w-[45%] h-[90%] border-4 border-dashed border-vibrant-blueBorder border-opacity-40 rounded-full pointer-events-none z-10 flex items-center justify-center">
+          <div class="text-sky-300 text-opacity-40 font-bold text-xs transform -rotate-90 tracking-wider">조선 수군 학익진 방어선</div>
+        </div>
+        
+        <!-- Friendly Fleet Container -->
+        <div id="our-fleet" class="absolute inset-0 z-20 pointer-events-none">
+          <!-- 5 friendly ships generated here dynamically -->
+        </div>
+        
+        <!-- Enemy Fleet Container -->
+        <div id="enemy-fleet" class="absolute inset-0 z-20 pointer-events-none">
+          <!-- 10 enemy Sekibune ships generated here dynamically -->
+        </div>
+        
+        <!-- Friendly Sea Wave decorative elements -->
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-sky-600 bg-opacity-40 wave-animation z-0"></div>
+        <div class="absolute bottom-1 left-0 right-0 h-6 bg-sky-500 bg-opacity-30 wave-animation z-0" style="animation-delay: -3s;"></div>
+      </div>
+
+      <!-- Child-friendly guide bar -->
+      <div class="bg-vibrant-amber rounded-2xl p-3 border-2 border-vibrant-amberText mt-3 flex flex-col md:flex-row justify-between items-center gap-2">
+        <div class="flex items-center gap-2 text-[#78350f] text-xs md:text-sm font-bold">
+          <span class="text-xl">💡</span>
+          <span>우리 배(거북선/판옥선)를 <strong class="text-vibrant-blueDark">톡! 터치하거나 클릭</strong>하면 아름다운 <strong class="text-vibrant-amberText">별빛 대포</strong>가 발사돼요. 우리의 바다를 괴롭히는 나쁜 왜군들을 시원하게 물리쳐요!</span>
+        </div>
+        <button onclick="initBattleGame()" class="bubble-btn bg-[#fef3c7] hover:bg-amber-100 text-vibrant-amberText font-black py-1.5 px-4 rounded-xl text-xs flex items-center gap-1.5 border-b-4 border-vibrant-amberText">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          다시 배치하기
+        </button>
+      </div>
+
+      <!-- HANSANDO BATTLE BRIEFING OVERLAY (MODAL) -->
+      <div id="hansando-briefing-modal" class="absolute inset-0 bg-slate-900 bg-opacity-95 z-50 flex items-center justify-center p-4 md:p-6 rounded-[38px] transition-all duration-500">
+        <div class="bg-white rounded-[32px] border-8 border-vibrant-amber p-6 md:p-8 max-w-2xl text-center shadow-2xl transform scale-100 transition-all duration-300 flex flex-col items-center gap-4 relative">
+          <span class="text-6xl animate-bounce">🗺️</span>
+          <h3 class="text-3xl md:text-4xl font-black text-vibrant-blueDark">한산도 대첩 대작전! 🌊</h3>
+          <p class="text-sm font-bold text-vibrant-amberText bg-vibrant-amber px-4 py-1.5 rounded-full border border-vibrant-amberText inline-block">
+            이순신 장군님의 전설적인 학익진 비법 전수!
+          </p>
+          <div class="bg-vibrant-sky p-4 md:p-6 rounded-2xl border-2 border-vibrant-blueBorder text-left">
+            <p class="text-base md:text-lg text-vibrant-slate font-semibold leading-relaxed">
+              <strong>한산도 대첩</strong>은 옛날 이순신 장군님이 한산도 앞바다에서 학의 날개 모양인 <strong>'학익진'</strong>을 펼쳐 왜군 배들을 둥글게 둘러싸고 크게 승리한 역사적인 전투예요!<br><br>
+              자, 우리 멋쟁이 권이도 대장군님도 거북선 2척과 판옥선 3척으로 바다를 지키기 위해 멋진 학익진을 완성했어요! 왜군은 10척이나 되지만 우리 5척의 정예 선박으로 승리할 수 있답니다. 우리 배들은 각각 <strong>2번씩 화포</strong>를 쏠 수 있어요! <strong class="text-vibrant-blueDark">"나를 따르라!"</strong> 하고 장군님 목소리로 씩씩하게 외치며, 화포를 쏘아 왜군 세키부네를 깨끗하게 물리쳐 봐요!
+            </p>
+          </div>
+          <button onclick="startHansandoBattle()" class="bubble-btn bg-vibrant-green hover:bg-[#16a34a] text-white text-xl md:text-2xl font-black py-4 px-10 rounded-2xl border-b-8 border-vibrant-greenDark shadow-xl flex items-center gap-2 mt-2">
+            나를 따르라! 발사 준비! 🚀
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VICTORY SCREEN -->
+    <section id="victory-screen" class="w-full max-w-4xl bg-white rounded-3xl border-8 border-amber-400 p-6 md:p-10 shadow-2xl text-center hidden relative overflow-hidden">
+      <!-- Clouds and background stars -->
+      <div class="absolute top-10 left-10 text-4xl animate-pulse">🌟</div>
+      <div class="absolute top-20 right-16 text-4xl animate-bounce">✨</div>
+      <div class="absolute bottom-10 left-20 text-4xl animate-bounce">🎈</div>
+      
+      <div class="flex flex-col items-center gap-6 relative z-10 py-6">
+        <div class="text-8xl animate-bounce">🏆</div>
+        
+        <h2 class="text-4xl md:text-6xl font-black text-amber-500 drop-shadow">
+          권이도 장군님 승리!
+        </h2>
+        
+        <p class="text-xl md:text-2xl font-bold text-slate-700 max-w-2xl leading-relaxed bg-amber-50 p-6 rounded-2xl border-4 border-dashed border-amber-300">
+          🎉 5척의 소중한 우리 배들과 함께 왜군 세키부네 10척을 무지개 별빛 화포로 깨끗하게 무찌르고 아름다운 바다를 지켜냈어요!<br>
+          이순신 장군님과 권이도 장군님이 손을 잡고 행복하게 웃으며 평화로운 조선을 지켜주셔서 정말 고마워요!
+        </p>
+
+        <!-- General and Admiral holding hands victory image -->
+        <div class="w-64 h-64 md:w-72 md:h-72 rounded-[40px] border-8 border-amber-400 overflow-hidden shadow-2xl bg-sky-50 mt-4 relative">
+          <img 
+            src="src/assets/images/yisunsin_yido_victory_1782399133426.jpg" 
+            alt="이순신 장군님과 권이도 장군님" 
+            class="w-full h-full object-cover"
+            referrerpolicy="no-referrer"
+          >
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 text-4xl animate-bounce">👑</div>
+        </div>
+
+        <!-- Restart Button -->
+        <button onclick="restartGame()" class="bubble-btn bg-emerald-500 hover:bg-emerald-600 text-white text-xl md:text-2xl font-bold py-4 px-10 rounded-2xl border-b-8 border-emerald-700 shadow-xl mt-6 flex items-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+          한 번 더 놀아보기!
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-vibrant-navyFooter text-white text-center py-4 text-xs md:text-sm z-10 relative font-bold shadow-inner">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex gap-6 items-center flex-wrap justify-center text-sm">
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 bg-green-400 rounded-full animate-ping"></span> 통영 바다 수비 완료</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 bg-yellow-400 rounded-full animate-pulse"></span> 5척의 정예 선박 대기</div>
+        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 bg-red-400 rounded-full animate-bounce"></span> 한산도 대첩 준비중</div>
+      </div>
+      <div class="opacity-80 text-xs">© 2026 권이도 장군님 지키미 위원회 | 평화와 우정 가득 ●</div>
+    </div>
+  </footer>
+
+  <!-- Loaded Main Core Logic -->
+  <script src="script.js"></script>
+
+</body>
+</html>

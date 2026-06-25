@@ -1,0 +1,6 @@
+{
+  "name": "Kwon Yi-do Hangul Game",
+  "description": "5세 권이도 장군님을 위한 친근하고 교육적인 한글 쓰기 및 조선 수군 화포 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
